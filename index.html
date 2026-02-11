@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nana ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffe4e1, #fff0f5, #e0ffff);
+}
+
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 50px 40px;
+  border-radius: 25px;
+  max-width: 500px;
+}
+
+h2 {
+  font-weight: 500;
+  color: #6d597a;
+  margin-bottom: 25px;
+}
+
+.button {
+  padding: 14px 36px;
+  font-size: 18px;
+  background: #f4978e;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #f28482;
+}
+
+.message {
+  margin-top: 40px;
+  font-size: 22px;
+  line-height: 1.5;
+  min-height: 120px;
+  color: #6a5d7b;
+  opacity: 0;
+  transition: opacity 1s, transform 1s;
+}
+
+.heart {
+  position: absolute;
+  color: #ff6f91;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-800px); opacity: 0; }
+}
+
+.proposal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff0f5, #e0ffff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s;
+}
+
+.showProposal {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.proposal h1 {
+  color: #6d597a;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.foreverBtn {
+  padding: 14px 40px;
+  font-size: 20px;
+  background: #f4978e;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Unforgettable Memories</h2>
+  <button class="button" onclick="nextMemory()">Begin ❤️</button>
+  <div id="message" class="message"></div>
+</div>
+
+<div class="proposal" id="proposal">
+  <h1>Nana ❤️</h1>
+  <h1>Will You Stay With Me Forever?</h1>
+  <button class="foreverBtn" onclick="celebrate()">Forever 💍</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const memories = [
+  "Start this… slowly.\nWith a calm heart.\nAnd a soft smile 😊",
+  "Some people pass through our lives.\nAnd some… stay.",
+  "You stayed.\nAnd somehow,\nyou became my miracle.",
+  "You became my world.\nNot because I needed one…\nbut because I chose you.",
+  "Every moment with you\nturned into a memory\nI never want to forget.",
+  "When I say I love you,\nI mean:\nI remember you.\nAlways.",
+  "Soft melody… ❤️\nYou are my forever."
+];
+
+let index = 0;
+let musicStarted = false;
+
+function nextMemory() {
+  if (!musicStarted) {
+    document.getElementById("bgMusic").play();
+    musicStarted = true;
+  }
+
+  const msg = document.getElementById("message");
+
+  if (index < memories.length) {
+    msg.style.opacity = 0;
+    setTimeout(() => {
+      msg.innerText = memories[index];
+      msg.style.opacity = 1;
+      msg.style.transform = "translateY(0)";
+    }, 300);
+
+    createHearts();
+    index++;
+
+    if (index === memories.length) {
+      document.querySelector(".button").innerText = "Forever ❤️";
+    }
+  } else {
+    document.getElementById("proposal").classList.add("showProposal");
+  }
+}
+
+function createHearts() {
+  for (let i = 0; i < 5; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+
+// Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function celebrate() {
+  document.querySelector(".proposal h1").innerText = "Forever With You, Nana ❤️";
+  setInterval(() => {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    for (let i = 0; i < 20; i++) {
+      const angle = Math.random() * 2 * Math.PI;
+      const speed = Math.random() * 3 + 2;
+      const dx = Math.cos(angle) * speed;
+      const dy = Math.sin(angle) * speed;
+      drawParticle(x, y, dx, dy);
+    }
+  }, 800);
+}
+
+function drawParticle(x, y, dx, dy) {
+  let life = 50;
+  function animate() {
+    if (life <= 0) return;
+    ctx.fillStyle = `hsl(${Math.random()*360},70%,70%)`;
+    ctx.beginPath();
+    ctx.arc(x, y, 3, 0, Math.PI*2);
+    ctx.fill();
+    x += dx;
+    y += dy;
+    life--;
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+</script>
+</body>
+</html>
